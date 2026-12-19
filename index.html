@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11110f">
+  <link rel="icon" type="image/png" href="https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/290729d045c54237a14eb277c52d7391_logo.png">
+  <meta property="og:image" content="https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/290729d045c54237a14eb277c52d7391_logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Photographe basé à Vaison-la-Romaine, je vous accueille sur place ou me déplace chez vous pour vos portraits, couples, familles et projets créatifs. Réservation le week-end et pendant les vacances scolaires.">
+  <title>Ban Photo — Photographe à Vaison-la-Romaine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement-banner" id="announcement-banner" hidden></div>
+  <header class="site-header">
+    <a class="wordmark" href="#accueil" aria-label="Ban Photo, accueil"><img src="https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/290729d045c54237a14eb277c52d7391_logo.png" alt="Ban Photo, photographe dans la Drôme et le Vaucluse"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#formules">Formules</a>
+      <a href="#galerie">Galerie</a>
+      <a class="nav-cta" href="#reservation">Réserver <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <img class="hero-logo" src="https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/290729d045c54237a14eb277c52d7391_logo.png" alt="">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Photographie sensible · Vaucluse</p>
+        <h1 id="hero-title">Photographe à Vaison-la-Romaine</h1>
+        <p class="hero-intro" id="hero-subtitle">Venez à moi à Vaison-la-Romaine, ou je me déplace chez vous et sur le lieu de votre choix.</p>
+        <a class="button button-light" href="#reservation">Réserver mon shooting <span aria-hidden="true">↗</span></a>
+        <p class="hero-location"><span aria-hidden="true">⌖</span> Basé à Vaison-la-Romaine · Séances à Vaison ou chez vous</p>
+      </div>
+      <div class="hero-visual">
+        <img src="https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/1747ed3291ae4285b900aee823fd7d6b_portrait-nb.jpg" alt="Portrait en noir et blanc, un regard sous un bandana">
+        <span class="hero-caption">Des instants vrais, tout simplement.</span>
+        <span class="hero-index">01 — 09</span>
+      </div>
+      <a class="scroll-hint" href="#formules"><span></span> Découvrir</a>
+    </section>
+
+    <section class="section formulas-section" id="formules" aria-labelledby="formules-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Le temps de créer</p>
+        <h2 id="formules-title">Des formules <em>pour vous.</em></h2>
+        <p>Des formules claires, avec des photos retouchées incluses. Une photo retouchée supplémentaire : <strong><span id="extra-photo-price"></span></strong>.</p>
+      </div>
+      <div class="formula-grid" id="formula-grid" aria-live="polite"></div>
+      <p class="price-note"><span aria-hidden="true">✳</span> Les tarifs affichés correspondent à une séance à Vaison-la-Romaine. <strong>Déplacement : <span id="travel-surcharge-note">+15 €</span></strong> chez vous ou sur le lieu de votre choix, y compris pour l’événementiel.</p>
+    </section>
+
+    <section class="gallery-section" id="galerie" aria-labelledby="galerie-title">
+      <div class="section-heading gallery-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Un peu de mon regard</p>
+        <h2 id="galerie-title">Des souvenirs <em>à garder.</em></h2>
+        <p>Une lumière douce, des gestes spontanés, et vous tels que vous êtes.</p>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+      <dialog class="gallery-lightbox" id="gallery-lightbox" aria-label="Agrandissement de la photo">
+        <form method="dialog"><button class="gallery-lightbox-close" type="submit" aria-label="Fermer">×</button></form>
+        <img id="gallery-lightbox-image" alt="">
+        <p id="gallery-lightbox-caption"></p>
+      </dialog>
+      <a class="instagram-link" href="https://instagram.com/ban.photo_" target="_blank" rel="noopener noreferrer">Suivre mon travail sur Instagram <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="section process-section" aria-labelledby="process-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Sans pression</p>
+        <h2 id="process-title">Comment ça <em>se passe.</em></h2>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><h3>On imagine</h3><p>Vous m’expliquez votre envie, les personnes présentes et le lieu qui vous ressemble.</p></article>
+        <article class="step-card"><span class="step-number">02</span><h3>On se retrouve</h3><p>Je me déplace chez vous ou dans un endroit choisi ensemble. La séance reste simple et vivante.</p></article>
+        <article class="step-card"><span class="step-number">03</span><h3>Vous profitez</h3><p>Après notre séance, vous recevez une sélection de belles images prêtes à garder et partager.</p></article>
+      </div>
+      <aside class="availability-note"><span class="availability-icon" aria-hidden="true">✳</span><p><strong id="availability-text">Étudiant, je photographie le week-end et pendant les vacances scolaires.</strong><br>Choisissez vos dates préférées dans le formulaire ; nous confirmerons ensemble mes disponibilités.</p></aside>
+    </section>
+
+    <section class="booking-section" id="reservation" aria-labelledby="booking-title">
+      <div class="booking-intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> À vous de jouer</p>
+        <h2 id="booking-title">On en parle <em>?</em></h2>
+        <p>Racontez-moi votre projet. Je vous répondrai pour imaginer ensemble une séance qui vous ressemble.</p>
+        <a class="booking-instagram" href="https://instagram.com/ban.photo_" target="_blank" rel="noopener noreferrer">Ou écrivez-moi sur Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+      <form id="booking-form" class="booking-form" novalidate>
+        <div class="form-row">
+          <label>Nom <span>*</span><input name="nom" type="text" autocomplete="name" placeholder="Votre nom" required minlength="2"></label>
+          <label>Adresse e-mail <span>*</span><input name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></label>
+        </div>
+        <div class="form-row">
+          <label>Téléphone <span>*</span><input name="telephone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" pattern="[+0-9() .-]{8,20}" required></label>
+          <label>Type de shooting <span>*</span><select name="type_shooting" required><option value="" selected disabled>Choisissez une formule</option><option>Portrait</option><option>Couple</option><option>Famille</option><option>Mode</option><option>Autre</option><option value="evenementiel">Événementiel</option></select></label>
+        </div>
+        <div class="event-details-field" id="event-details-field" hidden>
+          <label>Type et durée de l’événement (facultatif)<input name="details_evenement" type="text" placeholder="Ex. anniversaire, 4 heures"></label>
+        </div>
+        <div class="form-row">
+          <label>Nombre de personnes <span>*</span><input name="nombre_personnes" type="number" min="1" max="20" value="1" required></label>
+          <label>Durée souhaitée <span>*</span><select name="duree" required><option value="" selected disabled>Choisissez une durée</option><option value="1">1 h</option><option value="1.5">1 h 30</option><option value="2">2 h</option></select></label>
+        </div>
+        <div class="form-row location-row">
+          <label for="mode-lieu">Lieu du shooting <span>*</span><select id="mode-lieu" name="mode_lieu" required><option value="" selected disabled>Choisissez le lieu</option><option value="client">Les clients viennent à moi (Vaison-la-Romaine)</option><option id="travel-option" value="deplacement">Je me déplace chez vous / sur le lieu de votre choix (+15 €)</option></select></label>
+          <p class="price-estimate" id="price-estimate" role="status" aria-live="polite">Choisissez une formule, une durée et un lieu pour afficher une estimation.</p>
+        </div>
+        <div class="address-field" id="address-field" hidden>
+          <label for="shooting-address">Adresse du shooting <span>*</span><input id="shooting-address" name="lieu" type="text" autocomplete="street-address" placeholder="Adresse, ville ou lieu choisi" minlength="2" disabled></label>
+        </div>
+        <fieldset class="dates-fieldset">
+          <legend>Deux dates qui vous conviendraient <span>*</span></legend>
+          <p class="field-hint">Les séances ont lieu le week-end et pendant les vacances scolaires.</p>
+          <div class="form-row">
+            <label>Date souhaitée 1<input name="date_1" type="date" required></label>
+            <label>Date souhaitée 2<input name="date_2" type="date" required></label>
+          </div>
+          <p class="date-feedback" id="date-feedback" role="status" aria-live="polite"></p>
+        </fieldset>
+        <label>Un petit mot sur votre projet <textarea name="message" rows="4" placeholder="Votre idée, vos envies, une question…"></textarea></label>
+        <p class="required-hint"><span>*</span> Champs obligatoires</p>
+        <button class="button button-light submit-button" type="submit">Envoyer ma demande <span aria-hidden="true">↗</span></button>
+        <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        <p class="privacy-note">Vos informations servent uniquement à répondre à votre demande de réservation.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="#accueil" aria-label="Ban Photo, accueil"><img src="https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/290729d045c54237a14eb277c52d7391_logo.png" alt=""></a>
+    <p>Photographe basé à Vaison-la-Romaine · Accueil sur place ou déplacement</p>
+    <a class="footer-instagram" href="https://instagram.com/ban.photo_" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    <a id="contact-email" href="mailto:e.gonzalesaubert@gmail.com">e.gonzalesaubert@gmail.com</a>
+    <small>© <span id="current-year"></span> Ban Photo</small>
+  </footer>
+</body>
+</html>
