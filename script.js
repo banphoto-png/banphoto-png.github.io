@@ -10,7 +10,12 @@ const DEFAULT_GALLERY = [
   { url: "https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/e91a3fcf119b48a6ba4fe907ca72607e_rugby-passe.jpg", alt: "Un joueur de rugby passe le ballon en pleine action", caption: "Sport / Rugby" },
   { url: "https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/2047907c3afe4f5a836aa35e5a58f5ff_rugby-dos.jpg", alt: "Un joueur de rugby vu de dos, maillot orange au cœur du match", caption: "Sport / Rugby" },
   { url: "https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/81629f726fce46b5a025172a49ea30ba_rugby-ballon.jpg", alt: "Un joueur ramasse le ballon sur le terrain de rugby", caption: "Sport / Rugby" },
-  { url: "https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/a96ba08e424d4b74b9373c756132f9a4_portrait-lunettes-nb.jpg", alt: "Portrait spontané en noir et blanc d’une personne portant des lunettes", caption: "Portrait" }
+  { url: "https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/a96ba08e424d4b74b9373c756132f9a4_portrait-lunettes-nb.jpg", alt: "Portrait spontané en noir et blanc d’une personne portant des lunettes", caption: "Portrait" },
+  { url: "https://customer-assets-7cd3h4nn.emergentagent.net/wingman/00892f41-2a78-4ed1-b07a-3f78dc522640/attachments/c87de2071b4e4216b33347f270aed0ce_1000005594.jpg", alt: "Un jeune homme grimpé dans un arbre, une balançoire en corde devant les montagnes", caption: "Sport / Street" },
+  { url: "https://customer-assets-7cd3h4nn.emergentagent.net/wingman/00892f41-2a78-4ed1-b07a-3f78dc522640/attachments/e57124c25cd64fc38b41cc37c369b410_1000005450.jpg", alt: "Un cycliste en VTT en filé devant le public d’une course", caption: "Événementiel" },
+  { url: "https://customer-assets-7cd3h4nn.emergentagent.net/wingman/00892f41-2a78-4ed1-b07a-3f78dc522640/attachments/c18c3f4da3f24ebdb4d554282cdd3776_1000001772.webp", alt: "Portrait d’une jeune femme qui applique du gloss, lunettes sur la tête", caption: "Portrait" },
+  { url: "https://customer-assets-7cd3h4nn.emergentagent.net/wingman/00892f41-2a78-4ed1-b07a-3f78dc522640/attachments/773bd8ae331d4333a6f3988ba52c5600_1000001774.webp", alt: "Musiciens en tenues colorées et pailletées pendant un concert", caption: "Événementiel" },
+  { url: "https://customer-assets-7cd3h4nn.emergentagent.net/wingman/00892f41-2a78-4ed1-b07a-3f78dc522640/attachments/55b7cb291fa54842ad8b612d9e17f37b_1000004609.jpg", alt: "Pancarte en carton « Des dents cassées pour des voix entendues »", caption: "Blocus" }
 ];
 
 const DEFAULT_CONFIG = {
@@ -362,6 +367,8 @@ function renderGallery() {
     figure.append(button, caption);
     galleryGrid.append(figure);
   });
+  const heroIndex = document.querySelector(".hero-index");
+  if (heroIndex) heroIndex.textContent = `01 — ${String(config.gallery.length).padStart(2, "0")}`;
 }
 
 function renderSiteConfig() {
