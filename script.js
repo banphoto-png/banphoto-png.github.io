@@ -326,7 +326,12 @@ function renderPrices() {
     const link = document.createElement("a");
     link.href = "#reservation";
     link.textContent = "Demander cette formule ↗";
-    card.append(time, description, offers, link);
+    const travelNote = document.createElement("p");
+    travelNote.className = "price-note";
+    travelNote.textContent = config.travelRatePerKm
+      ? `Déplacement : ${formatTravelRate(config.travelRatePerKm)} €/km parcouru`
+      : "Déplacement inclus";
+    card.append(time, description, offers, travelNote, link);
     formulaGrid.append(card);
   }
 
