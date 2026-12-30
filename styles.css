@@ -26,7 +26,9 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .wordmark img { display: block; width: auto; height: 48px; }
 .hero-logo { display: block; width: min(190px, 48vw); height: auto; margin: 0 0 22px; }
 .site-header nav { display: flex; gap: 22px; align-items: center; font-size: 11px; color: #d2cfc6; }
-.site-header nav a:not(.nav-cta) { display: none; }
+.site-header nav a:not(.nav-cta):not(.loyalty-link) { display: none; }
+.site-header nav .loyalty-link { display: inline-flex; align-items: center; color: var(--cream); }
+.loyalty-link span { color: var(--accent); margin-left: 6px; }
 .nav-cta { color: var(--cream); border: 1px solid var(--line); padding: 8px 12px; }
 .nav-cta span, .button span, .instagram-link span, .booking-instagram span { color: var(--accent); margin-left: 8px; }
 
