@@ -1,6 +1,7 @@
 const CONFIG_SHEET_URL = "";
-const TRAVEL_SURCHARGE = 15;
-const CONFIG_CACHE_KEY = "ban-photo-published-config-v1";
+const TRAVEL_RATE_PER_KM = 0.5;
+const CONFIG_CACHE_KEY = "ban-photo-published-config-v2";
+const LEGACY_CONFIG_CACHE_KEY = "ban-photo-published-config-v1";
 const DEFAULT_GALLERY = [
   { url: "https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/fc9049cde710421a9596d930da7dea41_evenement-course.jpg", alt: "Coureurs lors d’une course en plein air, sous les arbres d’automne", caption: "Événementiel" },
   { url: "https://customer-assets-rejwkqb3.emergentagent.net/wingman/6aca397c-4b6a-4f4b-a123-92e1f97ea5bd/attachments/472e95839072447289941621083bb2a6_evenement-sprint.jpg", alt: "Deux coureurs sprintent côte à côte sur la piste", caption: "Événementiel" },
@@ -60,9 +61,9 @@ const DEFAULT_CONFIG = {
     minimumDuration: "2 h minimum",
     deliveryTime: "Photos retouchées livrées sous une semaine",
     quoteNote: "Devis personnalisé selon l’événement",
-    travelNote: "Déplacement : +15 €"
+    travelNote: `Déplacement : ${formatTravelRate(TRAVEL_RATE_PER_KM)} €/km parcouru`
   },
-  travelSurcharge: TRAVEL_SURCHARGE,
+  travelRatePerKm: TRAVEL_RATE_PER_KM,
   announcement: "",
   availabilityText: "Étudiant, je photographie le week-end et pendant les vacances scolaires.",
   holidayPeriods: [
@@ -262,8 +263,8 @@ function applyOverrides(overrides) {
   }
   if (Object.hasOwn(overrides, "photo_supplementaire")) config.extraPhotoPrice = overrides.photo_supplementaire;
   if (Object.hasOwn(overrides, "deplacement")) {
-    config.travelSurcharge = overrides.deplacement;
-    config.eventOffer.travelNote = overrides.deplacement ? `Déplacement : +${formatEuro(overrides.deplacement)} €` : "Déplacement inclus";
+    config.travelRatePerKm = overrides.deplacement;
+    config.eventOffer.travelNote = overrides.deplacement ? `Déplacement : ${formatTravelRate(overrides.deplacement)} €/km parcouru` : "Déplacement inclus";
   }
   if (Object.hasOwn(overrides, "contact_email")) config.contactEmail = overrides.contact_email;
   if (Object.hasOwn(overrides, "instagram_url")) config.instagramUrl = overrides.instagram_url;
@@ -279,10 +280,19 @@ function formatEuro(value) {
   return new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 }).format(value);
 }
 
+function formatTravelRate(value) {
+  return new Intl.NumberFormat("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+}
+
 function readCachedOverrides() {
   try {
     const csv = window.localStorage.getItem(CONFIG_CACHE_KEY);
-    return csv ? parseOverrides(csv) : null;
+    if (csv) return parseOverrides(csv);
+    const legacyCsv = window.localStorage.getItem(LEGACY_CONFIG_CACHE_KEY);
+    if (!legacyCsv) return null;
+    const legacyOverrides = parseOverrides(legacyCsv);
+    delete legacyOverrides.deplacement;
+    return legacyOverrides;
   } catch {
     return null;
   }
@@ -342,9 +352,9 @@ function renderPrices() {
   eventCard.append(eventTitle, eventDescription, eventPrice, eventDetailsText, eventLink);
   formulaGrid.append(eventCard);
   document.querySelector("#extra-photo-price").textContent = `${formatEuro(config.extraPhotoPrice)} €`;
-  document.querySelector("#travel-surcharge-note").textContent = config.travelSurcharge ? `+${formatEuro(config.travelSurcharge)} €` : "inclus";
-  document.querySelector("#travel-option").textContent = config.travelSurcharge
-    ? `Je me déplace chez vous / sur le lieu de votre choix (+${formatEuro(config.travelSurcharge)} €)`
+  document.querySelector("#travel-surcharge-note").textContent = config.travelRatePerKm ? `${formatTravelRate(config.travelRatePerKm)} €/km parcouru` : "inclus";
+  document.querySelector("#travel-option").textContent = config.travelRatePerKm
+    ? `Je me déplace chez vous / sur le lieu de votre choix (${formatTravelRate(config.travelRatePerKm)} €/km parcouru)`
     : "Je me déplace chez vous / sur le lieu de votre choix (sans supplément)";
 }
 
@@ -438,23 +448,22 @@ function getEstimate() {
   const location = locationSelect.value;
   if (!typeSelect.value || !duration || !location) return "Choisissez une formule, une durée et un lieu pour afficher une estimation.";
 
-  const surcharge = location === "deplacement" ? config.travelSurcharge : 0;
+  const travelRate = location === "deplacement" ? config.travelRatePerKm : 0;
+  const travelText = travelRate ? `Déplacement : ${formatTravelRate(travelRate)} €/km parcouru, montant selon la distance` : "sans frais de déplacement";
   if (typeSelect.value === "evenementiel") {
     const selectedHours = Number(duration);
     const billableHours = Math.max(selectedHours, config.eventOffer.minimumDurationHours);
     const basePrice = billableHours * config.eventOffer.hourlyBasePrice;
-    const total = basePrice + surcharge;
     const minimumText = `À partir de ${formatEuro(basePrice)} € pour ${formatEuro(billableHours)} h minimum`;
-    return surcharge ? `${minimumText} · +${formatEuro(surcharge)} € de déplacement = ${formatEuro(total)} € au total` : `${minimumText} · sans frais de déplacement`;
+    return `${minimumText} · ${travelText}`;
   }
 
   const formula = config.prices.find((item) => item.durationValue === duration);
   const offer = formula?.offers.find((item) => item.audienceKey === selectedAudience());
   if (!offer || offer.basePrice === null) {
-    return surcharge ? `Sur devis · +${formatEuro(surcharge)} € de déplacement` : "Sur devis · sans frais de déplacement";
+    return `Sur devis · ${travelText}`;
   }
-  const total = offer.basePrice + surcharge;
-  return surcharge ? `${formatEuro(total)} € au total (${formatEuro(offer.basePrice)} € + ${formatEuro(surcharge)} € de déplacement)` : `${formatEuro(offer.basePrice)} € · séance à Vaison-la-Romaine`;
+  return travelRate ? `${formatEuro(offer.basePrice)} € + ${travelText}` : `${formatEuro(offer.basePrice)} € · séance à Vaison-la-Romaine`;
 }
 
 function updatePriceEstimate() {
@@ -488,7 +497,7 @@ function makeMailto(formData) {
   };
   const locationLabels = {
     client: "Les clients viennent à moi (Vaison-la-Romaine)",
-    deplacement: `Je me déplace chez vous / sur le lieu de votre choix (+${formatEuro(config.travelSurcharge)} €)`
+    deplacement: `Je me déplace chez vous / sur le lieu de votre choix (${formatTravelRate(config.travelRatePerKm)} €/km parcouru)`
   };
   const details = [...formData.entries()]
     .filter(([, value]) => value !== "")
